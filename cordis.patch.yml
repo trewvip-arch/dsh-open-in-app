@@ -1,0 +1,6 @@
+# dsh-open-in-app bundle patch: one loader row activating the plugin's host
+# half. The client half is picked up automatically by the client-modules scan
+# (dsh.client declaration) once this row is live.
+- insert:
+    - id: open-in-app
+      name: 'dsh-open-in-app'

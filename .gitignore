@@ -1,0 +1,9 @@
+# dependencies / build output
+node_modules/
+
+# logs
+*.log
+npm-debug.log*
+
+# OS cruft
+.DS_Store
