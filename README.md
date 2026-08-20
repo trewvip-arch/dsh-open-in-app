@@ -9,7 +9,9 @@ IDEs/editors**, grouped under "Terminals" and "Editors & IDEs".
 ## What it does
 
 - Adds a Codex-style **split control** to the session header's utility row
-  (right side of the chat window header):
+  (right side of the chat window header), styled as a **pill capsule matching
+  the "Session log" header button** (32px, 1px border, 18px radius, hover
+  fill) with a hairline divider between the two segments:
   - the **folder button** opens the workspace in the **default editor** with
     one click (the most preferred installed editor — VS Code → Cursor →
     Windsurf → Zed → IntelliJ IDEA → … — falling back to the system default);
