@@ -1,6 +1,6 @@
 {
   "name": "dsh-open-in-app",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Open the current workspace folder with an installed application (Finder, Terminal, VS Code, Ghostty, Zed, ...) from the session header of the dsh web UI",
   "type": "module",
   "main": "lib/index.js",
