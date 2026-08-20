@@ -12,17 +12,20 @@ IDEs/editors**, grouped under "Terminals" and "Editors & IDEs".
   (right side of the chat window header), styled as a **pill capsule matching
   the "Session log" header button** (32px, 1px border, 18px radius, hover
   fill) with a hairline divider between the two segments:
-  - the **folder button** opens the workspace in the **default editor** with
-    one click (the most preferred installed editor — VS Code → Cursor →
-    Windsurf → Zed → IntelliJ IDEA → … — falling back to the system default);
-  - the **chevron** opens the menu with a "System default app" entry (the
-    built-in `host.openPath` behavior; Finder on macOS) plus the whitelisted
-    terminals and editors installed on the host, **each with its app icon**
-    (read from the app bundle at 32px, delivered as a `data:` URL; apps whose
-    icon cannot be resolved show their name only). The "System default app"
-    row shows the **default folder handler's real icon** (Finder on macOS,
-    File Explorer on Windows, the `xdg-mime` default file manager on Linux),
-    falling back to a folder glyph when unresolvable.
+  - the **folder button** opens the workspace with **one click** — in the app
+    you last chose for this workspace (remembered per `cwd` in `localStorage`,
+    its icon shown on the button), falling back to the **default editor** (the
+    most preferred installed editor — VS Code → Cursor → Windsurf → Zed →
+    IntelliJ IDEA → … — then the system default);
+  - the **chevron** opens the menu with a pinned **"Last used"** entry for the
+    workspace, a "System default app" entry (the built-in `host.openPath`
+    behavior; Finder on macOS) plus the whitelisted terminals and editors
+    installed on the host, **each with its app icon** (read from the app
+    bundle at 32px, delivered as a `data:` URL; apps whose icon cannot be
+    resolved show their name only). The "System default app" row shows the
+    **default folder handler's real icon** (Finder on macOS, File Explorer on
+    Windows, the `xdg-mime` default file manager on Linux), falling back to a
+    folder glyph when unresolvable.
 - Picking an app from the menu opens the current workspace folder with it:
 
 | Platform | App discovery | Open command | Icons |

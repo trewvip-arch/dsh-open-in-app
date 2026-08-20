@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The "System default app" menu row now shows the default folder handler's
   real icon (Finder on macOS, File Explorer on Windows, the `xdg-mime` default
   file manager on Linux), falling back to a folder glyph when unresolvable.
+- The last app chosen for a workspace is remembered (per `cwd`, in
+  `localStorage`): the menu pins it under a "Last used" heading at the top,
+  and the folder button opens with it and shows its icon — falling back to
+  the default editor when nothing was chosen yet.
 
 ### Fixed
 - Bundles that ship multiple icns files (e.g. Zed.app with both `Zed.icns` and
