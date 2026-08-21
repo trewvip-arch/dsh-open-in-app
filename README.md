@@ -6,6 +6,17 @@ opens the current session's **workspace folder with an installed application**.
 The menu is curated to a whitelist of **terminal emulators** and **popular
 IDEs/editors**, grouped under "Terminals" and "Editors & IDEs".
 
+## Screenshots
+
+The **open-in-app** control sits in the session header's utility row (top-right
+of the chat window), next to the "Session log" button. The **folder button**
+opens the workspace in the app you last chose for it; the **chevron** opens the
+picker menu showing the recently used app, the system default folder handler,
+and the whitelisted terminals and editors installed on the host — each with its
+app icon:
+
+![The open-in-app picker menu: recently used, system default, terminals and editors](art/open-in-app.png)
+
 ## What it does
 
 - Adds a Codex-style **split control** to the session header's utility row
