@@ -1,6 +1,8 @@
-name: Publish to npm
+name: Stage to npm
 
-# Publishes the package to the public npm registry when a version tag is pushed.
+# Uses npm *staged publishing*: the CI job stages the version (no 2FA prompt),
+# and a maintainer approves it later with 2FA in a terminal. This is what lets
+# an automated workflow publish without a one-time password.
 #
 # How to release:
 #   1. Bump the version in package.json (and CHANGELOG.md) and commit.
@@ -8,12 +10,15 @@ name: Publish to npm
 #        git tag v<version>
 #        git push origin v<version>
 #      (the tag must match package.json's version, e.g. package.json 0.1.2 -> tag v0.1.2)
-#   3. This workflow runs `npm publish`.
+#   3. This workflow stages the package: `npm stage publish`.
+#   4. Approve it locally (requires 2FA):
+#        npm stage list            # find the <stage-id>
+#        npm stage approve <stage-id>
 #
 # Required repository secret: NPM_TOKEN
-#   Create an npm *Automation* access token (npmjs.com -> Access Tokens -> "Automation"),
-#   then add it as a repository secret named NPM_TOKEN. Automation tokens do NOT
-#   require a one-time password, so they work in CI without 2FA prompts.
+#   Any npm access token with write/publish permission on the package works here —
+#   `npm stage publish` never prompts for 2FA regardless of token type (a session
+#   token, a Granular Access Token, etc.). Create one at npmjs.com -> Access Tokens.
 
 on:
   push:
@@ -21,7 +26,7 @@ on:
       - 'v*'
 
 jobs:
-  publish:
+  stage:
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -35,6 +40,11 @@ jobs:
           node-version: 22
           registry-url: https://registry.npmjs.org
 
+      # `npm stage` requires npm 12+; the npm bundled with Node 22 is older, so
+      # upgrade to the latest npm that ships the staged-publishing commands.
+      - name: Install latest npm
+        run: npm install --global npm@latest
+
       - name: Verify tag matches package version
         run: |
           VERSION="$(node -p "require('./package.json').version")"
@@ -43,9 +53,9 @@ jobs:
             echo "::error::Tag '${GITHUB_REF_NAME}' does not match package.json version '${VERSION}'"
             exit 1
           fi
-          echo "Publishing dsh-open-in-app@${VERSION}"
+          echo "Staging dsh-open-in-app@${VERSION}"
 
-      - name: Publish to npm
-        run: npm publish --access public
+      - name: Stage to npm
+        run: npm stage publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
