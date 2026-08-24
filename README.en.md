@@ -102,7 +102,14 @@ launchers (`idea64`, `pycharm64`, …) and `Code.exe` are covered by aliases.
 
 ## Install
 
-From the directory containing this package:
+Install the package published on npm (requires the package to be released on the
+registry):
+
+```sh
+dsh plugin --profile web add dsh-open-in-app
+```
+
+Or, from the directory containing a local clone of this repository:
 
 ```sh
 dsh plugin --profile web add ./dsh-open-in-app

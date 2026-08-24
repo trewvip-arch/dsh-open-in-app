@@ -46,7 +46,13 @@
 
 ## 安装
 
-在包含本包的目录下执行：
+安装已发布到 npm 的包（需该包已发布到 npm registry）：
+
+```sh
+dsh plugin --profile web add dsh-open-in-app
+```
+
+或在包含本仓库本地克隆的目录下执行：
 
 ```sh
 dsh plugin --profile web add ./dsh-open-in-app

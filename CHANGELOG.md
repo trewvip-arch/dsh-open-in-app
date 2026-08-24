@@ -10,7 +10,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 - Documentation is now bilingual: `README.md` is the Chinese default, the
   English version lives in `README.en.md`, and a `README.i18n.yaml` records the
-  bilingual pair. The README also gained a screenshot of the picker menu.
+  bilingual pair. The README also gained a screenshot of the picker menu and
+  install instructions for the published npm package
+  (`dsh plugin --profile web add dsh-open-in-app`).
 - The screenshot (`art/open-in-app.png`) is now included in the published
   tarball so the README image renders on the npm registry page.
 
