@@ -4,6 +4,8 @@
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）Web UI 的一个插件：在**聊天窗口右上角**提供一个按钮，用**已安装的应用**打开当前会话的**工作区文件夹**。菜单按**终端模拟器**和**流行 IDE/编辑器**白名单整理，分组为“终端应用”和“编辑器与 IDE”。
 
+仓库：[github.com/open-dsh-plugins/dsh-open-in-app](https://github.com/open-dsh-plugins/dsh-open-in-app)
+
 ## 截图
 
 **open-in-app** 控件位于会话头部工具行（聊天窗口右上角），“Session log”按钮旁边。**文件夹按钮**一键打开工作区——使用你上次为该工作区选择的应用；**下拉箭头**打开选择菜单，显示最近使用的应用、系统默认文件夹处理器，以及主机上白名单内的终端和编辑器——每一项都带有应用图标：
@@ -55,7 +57,9 @@ dsh plugin --profile web add dsh-open-in-app
 或在包含本仓库本地克隆的目录下执行：
 
 ```sh
-dsh plugin --profile web add ./dsh-open-in-app
+git clone https://github.com/open-dsh-plugins/dsh-open-in-app.git
+cd dsh-open-in-app
+dsh plugin --profile web add .
 ```
 
 然后**重启** web 应用（`dsh web`）——加载器与客户端模块图在启动时组合，新增插件没有热重载。重启后，文件夹按钮会出现在会话标题旁，菜单会显示已安装的应用。

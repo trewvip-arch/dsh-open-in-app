@@ -40,6 +40,6 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/trewvip-arch/dsh-open-in-app.git"
+    "url": "git+https://github.com/open-dsh-plugins/dsh-open-in-app.git"
   }
 }

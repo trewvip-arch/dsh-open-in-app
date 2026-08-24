@@ -8,6 +8,8 @@ opens the current session's **workspace folder with an installed application**.
 The menu is curated to a whitelist of **terminal emulators** and **popular
 IDEs/editors**, grouped under "Terminals" and "Editors & IDEs".
 
+Repository: [github.com/open-dsh-plugins/dsh-open-in-app](https://github.com/open-dsh-plugins/dsh-open-in-app)
+
 ## Screenshots
 
 The **open-in-app** control sits in the session header's utility row (top-right
@@ -112,7 +114,9 @@ dsh plugin --profile web add dsh-open-in-app
 Or, from the directory containing a local clone of this repository:
 
 ```sh
-dsh plugin --profile web add ./dsh-open-in-app
+git clone https://github.com/open-dsh-plugins/dsh-open-in-app.git
+cd dsh-open-in-app
+dsh plugin --profile web add .
 ```
 
 Then **restart** the web app (`dsh web`) — the loader and the client module
