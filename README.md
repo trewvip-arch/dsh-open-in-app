@@ -1,5 +1,7 @@
 # dsh-open-in-app
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/open-dsh-plugins/dsh-open-in-app)
+
 [English](README.en.md) | 中文
 
 面向 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)（dsh）Web UI 的一个插件：在**聊天窗口右上角**提供一个按钮，用**已安装的应用**打开当前会话的**工作区文件夹**。菜单按**终端模拟器**和**流行 IDE/编辑器**白名单整理，分组为“终端应用”和“编辑器与 IDE”。

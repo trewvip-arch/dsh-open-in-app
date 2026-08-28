@@ -1,5 +1,7 @@
 # dsh-open-in-app
 
+[![Listed on dsh-plugin.org](https://dsh-plugin.org/badges/listed.svg)](https://dsh-plugin.org/plugins/open-dsh-plugins/dsh-open-in-app)
+
 [English](README.en.md) | [中文](README.md)
 
 A [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (dsh) plugin
